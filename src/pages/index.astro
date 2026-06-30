@@ -1,17 +1,265 @@
 ---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Divider from "../components/Divider.astro";
 
+// Fetch collections
+const allWriting = await getCollection("writing");
+const allPhotos = await getCollection("photographs");
+const allProjects = await getCollection("projects");
+const allVideos = await getCollection("videos");
+
+// Sort and slice essays for Journal list (newest first, limit to 5)
+const essays = allWriting
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 5);
+
+// Sort and slice photos for Photography grid (newest first, limit to 3)
+const photos = allPhotos
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+
+// Featured project (WearLog)
+const featuredProject = allProjects.find((p) => p.id === "wearlog");
+
+// Projects list (exactly WearLog followed by Nikon Recipes)
+const wearlogProj = allProjects.find((p) => p.id === "wearlog");
+const recipesProj = allProjects.find((p) => p.id === "nikon-recipes");
+const projectsList = [wearlogProj, recipesProj].filter(Boolean) as typeof allProjects;
+
+// Query latest video to surface in the Projects section
+const latestVideo = allVideos
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Thoughtful Software, Photography & Writing">
+  {/* ── 1. Hero ───────────────────────────────────────────────────────────── */}
+  <section class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 flex flex-col justify-center min-h-[26vh] pt-20 pb-7">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-7 font-mono">
+      Software&nbsp;&nbsp;·&nbsp;&nbsp;Photography&nbsp;&nbsp;·&nbsp;&nbsp;Writing
+    </p>
+    <h1 class="text-foreground font-sans text-[38px] sm:text-[50px] lg:text-[58px] font-bold tracking-tight leading-[1.08] max-w-[700px]">
+      Products, photographs, and essays.
+    </h1>
+    <p class="mt-5 text-[19px] sm:text-[21px] lg:text-[22px] leading-[1.7] text-muted-foreground max-w-[520px] font-sans font-normal">
+      Exploring design, technology, craftsmanship, and the things worth paying attention to.
+    </p>
+  </section>
+
+  <Divider />
+
+  {/* ── 2. Featured Project ────────────────────────────────────────────────── */}
+  {featuredProject && (
+    <section class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 py-11 sm:py-14">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-6 font-sans font-medium">
+        Featured Project
+      </p>
+
+      <!-- Grid wrapper to lock image and text as a single cohesive object -->
+      <div class="flex flex-col gap-6">
+        <div class="w-full bg-accent/40 overflow-hidden aspect-[16/9] rounded-sm group">
+          <img
+            src={featuredProject.data.featuredImage}
+            alt={`${featuredProject.data.title} — a minimal wardrobe tracking app`}
+            class="w-full h-full object-cover transition-all duration-700 group-hover:brightness-[0.97]"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Cohesive left-aligned text column directly under image with comfortable reading width -->
+        <div class="max-w-[580px] mt-2">
+          <h2 class="text-foreground font-sans text-[26px] sm:text-[30px] font-semibold tracking-tight leading-[1.15]">
+            {featuredProject.data.title}
+          </h2>
+          <p class="mt-3 text-[19px] sm:text-[21px] lg:text-[22px] text-muted-foreground leading-[1.75] font-sans font-normal">
+            {featuredProject.data.description}
+          </p>
+          <div class="mt-5">
+            <a
+              href={featuredProject.data.href || `/projects/${featuredProject.id}`}
+              class="group inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-sans font-medium tracking-wide text-foreground border-b border-foreground pb-[3px] hover:opacity-60 transition-opacity duration-200"
+            >
+              View Project&nbsp;&nbsp;<span class="transform group-hover:translate-x-0.5 transition-transform duration-300">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Divider />
+
+  {/* ── 3. Writing (Journal) ─────────────────────────────────────────────────── */}
+  <section id="writing" class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 py-11 sm:py-14">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-6 font-sans font-medium">
+      Writing
+    </p>
+
+    <div class="flex flex-col">
+      {essays.map((essay) => (
+        <a
+          href={`/writing/${essay.id}`}
+          class="-mx-4 px-4 sm:-mx-6 sm:px-6 flex items-baseline justify-between gap-8 py-[14px] border-t border-border/80 group hover:bg-card/30 transition-all duration-300 rounded-[4px]"
+        >
+          <span class="text-[16px] sm:text-[18px] leading-snug text-foreground/80 group-hover:text-foreground transition-all duration-300 flex-1 font-sans font-semibold">
+            {essay.data.title}
+          </span>
+          <span class="text-[11px] sm:text-[12px] text-muted-foreground font-mono whitespace-nowrap shrink-0 flex items-center gap-2">
+            <span>
+              {new Date(essay.data.publishDate).toLocaleDateString("en-US", {
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
+            <span class="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+              →
+            </span>
+          </span>
+        </a>
+      ))}
+      <div class="border-t border-border" />
+    </div>
+
+    <div class="mt-5">
+      <a
+        href="/writing"
+        class="text-[13px] sm:text-[14px] tracking-wide text-muted-foreground hover:text-foreground font-sans font-medium transition-colors duration-200"
+      >
+        All essays&nbsp;→
+      </a>
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── 4. Photography ────────────────────────────────────────────────────── */}
+  <section id="photography" class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 py-11 sm:py-14">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-6 font-sans font-medium">
+      Photography
+    </p>
+
+    <div class="flex flex-col gap-[6px]">
+      {/* Primary wide photograph */}
+      {photos[0] && (
+        <a href={`/photography/${photos[0].id}`} class="w-full bg-accent/40 overflow-hidden aspect-[21/9] block rounded-sm group">
+          <img
+            src={photos[0].data.imageUrl}
+            alt={photos[0].data.title}
+            class="w-full h-full object-cover transition-all duration-700 ease-out group-hover:brightness-[0.97]"
+            loading="lazy"
+          />
+        </a>
+      )}
+
+      {/* Secondary pair */}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-[6px]">
+        {photos.slice(1).map((photo) => (
+          <a href={`/photography/${photo.id}`} class="w-full bg-accent/40 overflow-hidden aspect-[4/3] block rounded-sm group">
+            <img
+              src={photo.data.imageUrl}
+              alt={photo.data.title}
+              class="w-full h-full object-cover transition-all duration-700 ease-out group-hover:brightness-[0.97]"
+              loading="lazy"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <a
+        href="/photography"
+        class="text-[13px] sm:text-[14px] tracking-wide text-muted-foreground hover:text-foreground transition-colors duration-200 font-sans font-medium"
+      >
+        View all photographs&nbsp;→
+      </a>
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── 5. Projects ───────────────────────────────────────────────────────── */}
+  <section id="projects" class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 py-11 sm:py-14">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-6 font-sans font-medium">
+      Projects
+    </p>
+
+    <div class="flex flex-col">
+      {/* Dynamic project items */}
+      {projectsList.map((project) => (
+        <a
+          href={project.data.href || `/projects/${project.id}`}
+          target={project.data.href ? "_blank" : undefined}
+          rel={project.data.href ? "noopener noreferrer" : undefined}
+          class="-mx-4 px-4 sm:-mx-6 sm:px-6 flex items-baseline justify-between gap-8 py-[14px] border-t border-border group hover:bg-card/30 transition-all duration-300 rounded-[4px]"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 flex-1">
+            <span class="text-[17px] sm:text-[19px] font-sans font-semibold text-foreground/80 group-hover:text-foreground transition-colors duration-300 shrink-0 flex items-center gap-2">
+              {project.data.title}
+              {project.data.status && (
+                <span class="text-[8px] font-mono text-muted-foreground border border-border/60 px-1.5 py-0.5 rounded-full uppercase tracking-wider bg-accent/20">
+                  {project.data.status}
+                </span>
+              )}
+            </span>
+            <span class="text-[14px] text-muted-foreground font-sans leading-relaxed max-w-[500px]">
+              {project.data.description}
+            </span>
+          </div>
+          <span class="text-[14px] text-muted-foreground group-hover:text-foreground transition-all duration-300 transform group-hover:translate-x-0.5 shrink-0 font-sans">
+            ↗
+          </span>
+        </a>
+      ))}
+
+      {/* Surface latest video natively in the projects section */}
+      {latestVideo && (
+        <a
+          href={latestVideo.data.videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="-mx-4 px-4 sm:-mx-6 sm:px-6 flex items-baseline justify-between gap-8 py-[14px] border-t border-border group hover:bg-card/30 transition-all duration-300 rounded-[4px]"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 flex-1">
+            <span class="text-[17px] sm:text-[19px] font-sans font-semibold text-foreground/80 group-hover:text-foreground transition-colors duration-300 shrink-0 flex items-center gap-2">
+              {latestVideo.data.title}
+              {latestVideo.data.status && (
+                <span class="text-[8px] font-mono text-muted-foreground border border-border/60 px-1.5 py-0.5 rounded-full uppercase tracking-wider bg-accent/20">
+                  {latestVideo.data.status}
+                </span>
+              )}
+            </span>
+            <span class="text-[14px] text-muted-foreground font-sans leading-relaxed max-w-[500px]">
+              {latestVideo.data.description}
+            </span>
+          </div>
+          <span class="text-[14px] text-muted-foreground group-hover:text-foreground transition-all duration-300 transform group-hover:translate-x-0.5 shrink-0 font-sans">
+            ↗
+          </span>
+        </a>
+      )}
+      <div class="border-t border-border" />
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── 6. About ──────────────────────────────────────────────────────────── */}
+  <section id="about" class="reveal max-w-[1100px] mx-auto px-6 sm:px-10 py-11 sm:py-14">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-6 font-sans font-medium">
+      About
+    </p>
+
+    <!-- Calibrated reading width (between 620px and 680px) for premium editorial feel -->
+    <div class="flex flex-col gap-5 text-[19px] sm:text-[21px] lg:text-[22px] leading-[1.75] text-foreground font-sans max-w-[640px] font-normal">
+      <p>
+        I'm Wally Contreras. I build software, make photographs, and write about design, technology, and everyday life.
+      </p>
+      <p class="text-muted-foreground font-normal">
+        Everything here is an attempt to better understand the products, places, and ideas worth paying attention to.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+

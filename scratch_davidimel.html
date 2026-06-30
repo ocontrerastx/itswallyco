@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>David Imel</title>
+    <link rel="stylesheet" href="https://www.davidimel.com/assets/built/screen.css?v=da19cf95fc">
+
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/hcb0trg.css">
+    <link rel="stylesheet" href="https://use.typekit.net/kvv3wig.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+    </style>
+
+    <script>
+        /* The script for calculating the color contrast was taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <link rel="icon" href="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w256h256/format/jpeg/2026/04/IMG_0054.jpg" type="image/jpeg">
+    <link rel="canonical" href="https://www.davidimel.com/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="David Imel">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="David Imel">
+    <meta property="og:url" content="https://www.davidimel.com/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="David Imel">
+    <meta name="twitter:url" content="https://www.davidimel.com/">
+    <meta name="twitter:site" content="@durvidimel">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "publisher": {
+        "@type": "Organization",
+        "name": "David Imel",
+        "url": "https://www.davidimel.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w256h256/format/jpeg/2026/04/IMG_0054.jpg",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "url": "https://www.davidimel.com/",
+    "name": "David Imel",
+    "mainEntityOfPage": "https://www.davidimel.com/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.50">
+    <link rel="alternate" type="application/rss+xml" title="David Imel" href="https://www.davidimel.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.69/umd/portal.min.js" data-i18n="true" data-ghost="https://www.davidimel.com/" data-key="b3e173ef455d71f21c5eda8557" data-api="https://david-imel.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="b3e173ef455d71f21c5eda8557" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://david-imel.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://www.davidimel.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=da19cf95fc"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=da19cf95fc">
+    <script defer src="/public/comment-counts.min.js?v=da19cf95fc" data-ghost-comments-counts-api="https://www.davidimel.com/members/api/comments/counts/"></script>
+    <script defer src="/public/member-attribution.min.js?v=da19cf95fc"></script>
+    <script defer src="/public/ghost-stats.min.js?v=da19cf95fc" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.davidimel.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="07b19546-cbcd-45d5-87bf-faa112664c20" tb_post_uuid="undefined" tb_post_type="null" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #000000;}</style>
+    <script>
+  window.DI_CONFIG = {
+    podcast: {
+      youtubeApiKey: 'AIzaSyDPEx3rD31TQnxHSsjE0M59AwakCznzvl8',
+      channelId: 'UCEcrRXW3oEYfUctetZTAWLw'
+    },
+    contactFormAction: 'https://formspree.io/f/meenavor'
+  };
+</script>
+</head>
+
+<body class="home-template is-head-left-logo has-classic-feed">
+<div class="gh-site">
+
+
+    
+
+<main class="gh-main di-home-main">
+    <div id="di-home">
+
+        <header class="di-masthead">
+            <div class="di-masthead-brand">
+                <div class="di-masthead-text">
+                    <a href="https://www.davidimel.com" class="di-masthead-title">David Imel</a>
+                </div>
+            </div>
+            <nav class="di-masthead-nav">
+                <div class="di-nav-item di-nav-dropdown">
+                    <a href="/writing" class="di-nav-trigger">Writing</a>
+                    <div class="di-nav-menu">
+                        <a href="/newsletter">Newsletter</a>
+                        <a href="/features">Features</a>
+                    </div>
+                </div>
+                <a href="/photography" class="di-nav-item">Photo</a>
+                <a href="/video" class="di-nav-item">Video</a>
+                <a href="/store" class="di-nav-item">Store</a>
+                <a href="/contact" class="di-nav-item">Contact</a>
+                <button type="button" class="di-nav-search" data-ghost-search aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.5 17.5L12.5 12.5L17.5 17.5ZM14.1667 8.33333C14.1667 9.09938 14.0158 9.85792 13.7226 10.5657C13.4295 11.2734 12.9998 11.9164 12.4581 12.4581C11.9164 12.9998 11.2734 13.4295 10.5657 13.7226C9.85792 14.0158 9.09938 14.1667 8.33333 14.1667C7.56729 14.1667 6.80875 14.0158 6.10101 13.7226C5.39328 13.4295 4.75022 12.9998 4.20854 12.4581C3.66687 11.9164 3.23719 11.2734 2.94404 10.5657C2.65088 9.85792 2.5 9.09938 2.5 8.33333C2.5 6.78624 3.11458 5.30251 4.20854 4.20854C5.30251 3.11458 6.78624 2.5 8.33333 2.5C9.88043 2.5 11.3642 3.11458 12.4581 4.20854C13.5521 5.30251 14.1667 6.78624 14.1667 8.33333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                </button>
+            </nav>
+        </header>
+
+        <div class="di-split">
+
+            <div class="di-split-main">
+                        <a href="/newsletter/testing-leicas-new-sl3-p/" class="di-featured">
+                            <div class="di-featured-spotlight" aria-hidden="true"></div>
+                            <div class="di-featured-meta">
+                                Latest &middot; <time datetime="2026-06-25">Jun 25, 2026</time> &middot; Newsletter
+                            </div>
+                            <h1 class="di-featured-title">Testing Leica&#x27;s new SL3-P</h1>
+                                <p class="di-featured-dek">Leica’s new SL3-P is a high-speed upgrade from its flagship workhorse, for a little less money.</p>
+                                <div class="di-featured-image">
+                                    <img
+                                        srcset="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/06/Leica-SL3-P-Body-Shot-3.jpg 720w,
+                                                https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w960/2026/06/Leica-SL3-P-Body-Shot-3.jpg 960w,
+                                                https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w1200/2026/06/Leica-SL3-P-Body-Shot-3.jpg 1200w"
+                                        sizes="(max-width: 900px) 100vw, 720px"
+                                        src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w960/2026/06/Leica-SL3-P-Body-Shot-3.jpg"
+                                        alt="Testing Leica&#x27;s new SL3-P"
+                                        fetchpriority="high"
+                                        decoding="async">
+                                </div>
+                            <div class="di-featured-cta">
+                                12 min read &rarr;
+                            </div>
+                        </a>
+
+                <section class="di-about">
+                    <div class="di-about-label">About</div>
+                    <div class="di-about-row">
+                            <img class="di-about-photo" src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w300/2026/04/IMG_0054.jpg" alt="David Imel">
+                        <p class="di-about-bio">I'm a technology journalist living in Brooklyn. I write, research and produce for the MKBHD YouTube channel and co-host the Waveform podcast.</p>
+                    </div>
+                    <a href="/about" class="di-about-link">More about me &rarr;</a>
+                </section>
+            </div>
+
+            <aside class="di-split-side">
+
+                        <section class="di-side-section">
+                            <div class="di-label">Recent writing <span class="di-rule"></span></div>
+                                <a href="/newsletter/the-fitbit-air-is-a-terrible-wonderful-product/" class="di-side-item">
+                                    <div class="di-side-title">The Fitbit Air is a terrible wonderful product</div>
+                                    <time class="di-side-date" datetime="2026-05-29">May 2026</time>
+                                </a>
+                                <a href="/newsletter/were-not-ready-for-the-smart-glasses/" class="di-side-item">
+                                    <div class="di-side-title">We&#x27;re not ready for the smart glasses</div>
+                                    <time class="di-side-date" datetime="2026-05-22">May 2026</time>
+                                </a>
+                                <a href="/newsletter/bluesky-is-looking-for-its-myspace-moment/" class="di-side-item">
+                                    <div class="di-side-title">Bluesky is doubling down</div>
+                                    <time class="di-side-date" datetime="2026-03-29">Mar 2026</time>
+                                </a>
+                                <a href="/newsletter/we-should-be-a-lot-more-worried-about-the-dod-anthropic-fiasco/" class="di-side-item">
+                                    <div class="di-side-title">We should be a lot more worried about the DoD / Anthropic fiasco</div>
+                                    <time class="di-side-date" datetime="2026-02-26">Feb 2026</time>
+                                </a>
+                                <a href="/newsletter/who-is-allowed-to-speak-out/" class="di-side-item">
+                                    <div class="di-side-title">Who is allowed to speak out?</div>
+                                    <time class="di-side-date" datetime="2026-01-25">Jan 2026</time>
+                                </a>
+                                <a href="/features/how-ai-stole-the-sparkles-emoji/" class="di-side-item">
+                                    <div class="di-side-title">How AI Stole the ✨ Sparkles ✨ Emoji</div>
+                                    <time class="di-side-date" datetime="2024-05-05">May 2024</time>
+                                </a>
+                                <a href="/features/imessage-world-war-2-and-a-mathematical/" class="di-side-item">
+                                    <div class="di-side-title">iMessage, World War 2, and a Mathematical Theory of Communication</div>
+                                    <time class="di-side-date" datetime="2022-04-27">Apr 2022</time>
+                                </a>
+                                <a href="/features/renaissance-ai/" class="di-side-item">
+                                    <div class="di-side-title">How the Italian Renaissance can save the smartphone camera</div>
+                                    <time class="di-side-date" datetime="2021-12-12">Dec 2021</time>
+                                </a>
+                                <a href="/features/the-perfect-imperfection-of-googles/" class="di-side-item">
+                                    <div class="di-side-title">The perfect imperfection of Google&#x27;s Material You.</div>
+                                    <time class="di-side-date" datetime="2021-10-20">Oct 2021</time>
+                                </a>
+                            <a href="/writing" class="di-more">See all &rarr;</a>
+                        </section>
+
+            </aside>
+        </div>
+
+                <section class="di-section">
+                    <div class="di-photo-header">
+                        <div class="di-label di-label-inline">Selected photography <span class="di-rule"></span></div>
+                    </div>
+                    <div class="di-photo-grid" data-count="6">
+                                <button type="button" class="di-photo" data-lightbox-index="0" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/Canon-Beach----Velvia-50-6x17-1.jpg" data-lightbox-caption="Canon Beach">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/Canon-Beach----Velvia-50-6x17-1.jpg" alt="Canon Beach" loading="lazy">
+                                </button>
+                                <button type="button" class="di-photo" data-lightbox-index="1" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/Man-Hiking---Leica-Monopan-Sample-David-Imel.jpg" data-lightbox-caption="Hiking">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/Man-Hiking---Leica-Monopan-Sample-David-Imel.jpg" alt="Hiking" loading="lazy">
+                                </button>
+                                <button type="button" class="di-photo" data-lightbox-index="2" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/Dog-and-Golden-Gate---Gold-200-Mamiya-7II.jpg" data-lightbox-caption="San Francisco Yearning">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/Dog-and-Golden-Gate---Gold-200-Mamiya-7II.jpg" alt="San Francisco Yearning" loading="lazy">
+                                </button>
+                                <button type="button" class="di-photo" data-lightbox-index="3" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/Birgit-s-World-Banff.jpg" data-lightbox-caption="Birgit&#x27;s World">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/Birgit-s-World-Banff.jpg" alt="Birgit&#x27;s World" loading="lazy">
+                                </button>
+                                <button type="button" class="di-photo" data-lightbox-index="4" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/French-Alps-Portra-160-6x17.jpg" data-lightbox-caption="Chamonix Mont Blanc">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/French-Alps-Portra-160-6x17.jpg" alt="Chamonix Mont Blanc" loading="lazy">
+                                </button>
+                                <button type="button" class="di-photo" data-lightbox-index="5" data-lightbox-full="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w2000/2026/04/Dumbo-Boat---Pro-400H-TX1-1.jpg" data-lightbox-caption="Dumbo">
+                                    <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w720/2026/04/Dumbo-Boat---Pro-400H-TX1-1.jpg" alt="Dumbo" loading="lazy">
+                                </button>
+                    </div>
+                </section>
+
+        <section class="di-section">
+            <div class="di-label">Recent video work <span class="di-rule"></span></div>
+            <div class="di-video-grid">
+                        
+    <a href="https://www.youtube.com/watch?v&#x3D;g-pG79LOtMw&amp;t&#x3D;3s" class="di-video" target="_blank" rel="noopener" data-video-external>
+            <div class="di-video-thumb">
+                <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w960/2026/04/AI-Sparkle-Thumb.jpg" alt="How AI Stole the ✨Sparkles✨ emoji" loading="lazy">
+            </div>
+        <h3 class="di-video-title">How AI Stole the ✨Sparkles✨ emoji</h3>
+            <div class="di-video-role">The AI industry stole my favorite emoji. I decided to find out why.</div>
+    </a>
+                        
+    <a href="https://www.youtube.com/watch?v&#x3D;sUrFAYeGkYs" class="di-video" target="_blank" rel="noopener" data-video-external>
+            <div class="di-video-thumb">
+                <img src="https://storage.ghost.io/c/07/b1/07b19546-cbcd-45d5-87bf-faa112664c20/content/images/size/w960/2026/05/EV1-Image.jpg" alt="What&#x27;s the deal with Rangefinders?" loading="lazy">
+            </div>
+        <h3 class="di-video-title">What&#x27;s the deal with Rangefinders?</h3>
+            <div class="di-video-role">Leica&#x27;s M EV-1 marks a radical shift for the company. Can an electronic viewfinder boost sales of its most iconic camera?</div>
+    </a>
+            </div>
+            <a href="/video" class="di-more">See all video work &rarr;</a>
+        </section>
+
+        <section class="di-section di-podcast-section">
+            <div class="di-label">Podcast <span class="di-rule"></span></div>
+            <div class="di-video-grid" id="di-podcast-grid">
+                <div class="di-podcast-loading" aria-hidden="true">Loading latest episodes&hellip;</div>
+                <noscript>
+                    <style>.di-podcast-loading { display: none; }</style>
+                    <a href="https://www.youtube.com/channel/UCEcrRXW3oEYfUctetZTAWLw" class="di-video di-video-fallback" target="_blank" rel="noopener">
+                        <div class="di-video-thumb di-video-thumb-empty"></div>
+                        <h3 class="di-video-title">Waveform Podcast</h3>
+                        <div class="di-video-role">Listen on YouTube &rarr;</div>
+                    </a>
+                </noscript>
+            </div>
+        </section>
+
+                <section class="di-newsletter">
+                    <h2 class="di-newsletter-title">The newsletter</h2>
+                    <p class="di-newsletter-pitch">Long-form writing on technology, culture, and everything around them. No schedule. Sent when there's something worth saying.</p>
+                    <button type="button" class="di-subscribe-input" data-portal="signup" aria-label="Subscribe to the newsletter">
+                        <span class="di-subscribe-placeholder">you@email.com</span>
+                        <span class="di-subscribe-btn">Subscribe</span>
+                    </button>
+                </section>
+
+        <footer class="di-footer">
+            <div><button type="button" class="di-email" data-email="hello@davidimel.com" aria-label="Copy email address hello@davidimel.com">hello@davidimel.com<span class="di-copied" aria-hidden="true">Copied</span></button></div>
+            <div class="di-footer-social">
+                <a href="https://instagram.com/davidimel">Instagram</a>
+                <a href="https://youtube.com/davidimel">YouTube</a>
+                <a href="https://bsky.app/profile/davidimel.com">Bluesky</a>
+            </div>
+        </footer>
+
+    </div>
+</main>
+
+<div id="di-lightbox" class="di-lightbox" aria-hidden="true">
+    <button type="button" class="di-lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="di-lightbox-prev" aria-label="Previous photo">&larr;</button>
+    <button type="button" class="di-lightbox-next" aria-label="Next photo">&rarr;</button>
+    <figure class="di-lightbox-figure">
+        <img class="di-lightbox-img" src="" alt="">
+        <figcaption class="di-lightbox-caption"></figcaption>
+    </figure>
+</div>
+
+<script>
+(function() {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll('.di-photo[data-lightbox-full]'));
+    if (!triggers.length) return;
+
+    var box = document.getElementById('di-lightbox');
+    var img = box.querySelector('.di-lightbox-img');
+    var caption = box.querySelector('.di-lightbox-caption');
+    var btnClose = box.querySelector('.di-lightbox-close');
+    var btnPrev = box.querySelector('.di-lightbox-prev');
+    var btnNext = box.querySelector('.di-lightbox-next');
+    var current = 0;
+
+    function show(i) {
+        current = (i + triggers.length) % triggers.length;
+        var t = triggers[current];
+        img.src = t.getAttribute('data-lightbox-full');
+        img.alt = t.querySelector('img').alt || '';
+        caption.textContent = t.getAttribute('data-lightbox-caption') || '';
+        box.classList.add('is-open');
+        box.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+    function close() {
+        box.classList.remove('is-open');
+        box.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        img.src = '';
+    }
+    triggers.forEach(function(t, i) {
+        t.addEventListener('click', function(e) {
+            e.preventDefault();
+            show(i);
+        });
+    });
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', function() { show(current - 1); });
+    btnNext.addEventListener('click', function() { show(current + 1); });
+    box.addEventListener('click', function(e) {
+        if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
+    });
+})();
+</script>
+
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+            <nav class="gh-foot-menu">
+                
+            </nav>
+
+            <div class="gh-copyright">
+                    David Imel © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+
+
+<script src="https://www.davidimel.com/assets/built/main.min.js?v=da19cf95fc"></script>
+
+
+
+    <script src="https://www.davidimel.com/assets/js/homepage-enhance.js?v=da19cf95fc" defer></script>
+    <script src="https://www.davidimel.com/assets/js/podcast.js?v=da19cf95fc" defer></script>
+
+
+
+
+</body>
+
+</html>

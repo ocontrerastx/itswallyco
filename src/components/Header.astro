@@ -1,0 +1,155 @@
+---
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/60 transition-all duration-300">
+  <!-- Three-way flex layout to guarantee centering of the primary navigation -->
+  <div class="max-w-[1100px] mx-auto px-6 sm:px-10 h-14 flex items-center justify-between">
+    <!-- Left Section: Brand -->
+    <div class="flex-1 flex justify-start">
+      <a
+        href="/"
+        class="text-[14px] font-sans font-medium tracking-wide text-foreground hover:opacity-60 transition-opacity duration-200"
+      >
+        Wally
+      </a>
+    </div>
+
+    <!-- Center Section: Primary Navigation -->
+    <nav class="hidden md:flex items-center gap-8">
+      {[
+        { label: "Writing", href: "/#writing" },
+        { label: "Photography", href: "/#photography" },
+        { label: "Projects", href: "/#projects" },
+        { label: "About", href: "/#about" },
+      ].map((item) => (
+        <a
+          href={item.href}
+          class="text-[13px] sm:text-[14px] tracking-wide text-muted-foreground hover:text-foreground font-sans font-medium transition-colors duration-200"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right Section: Secondary Navigation & Toggle -->
+    <div class="flex-1 flex justify-end items-center gap-6">
+      <!-- Desktop Secondary Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        {[
+          { label: "YouTube", href: "https://www.youtube.com/@itswallyco" },
+          { label: "Instagram", href: "https://www.instagram.com/itswallyco/" },
+          { label: "TikTok", href: "https://www.tiktok.com/@itswallyco" },
+        ].map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[13px] sm:text-[14px] tracking-wide text-muted-foreground/75 hover:text-foreground font-sans font-medium transition-colors duration-200"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Mobile Toggle Button -->
+      <button
+        id="mobile-menu-toggle"
+        class="md:hidden text-[12px] tracking-wider uppercase font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2 px-1 focus:outline-none"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-border bg-background/98 backdrop-blur-lg transition-all duration-300 ease-in-out origin-top scale-y-95 opacity-0"
+  >
+    <div class="max-w-[1100px] mx-auto px-6 py-6 flex flex-col gap-4">
+      <!-- Primary Links -->
+      <div class="flex flex-col gap-4">
+        {[
+          { label: "Writing", href: "/#writing" },
+          { label: "Photography", href: "/#photography" },
+          { label: "Projects", href: "/#projects" },
+          { label: "About", href: "/#about" },
+        ].map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link text-[16px] font-medium text-foreground hover:text-muted-foreground transition-colors py-0.5"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Divider line -->
+      <div class="border-t border-border/60 my-2"></div>
+
+      <!-- Secondary Social Destinations -->
+      <div class="flex flex-col gap-4">
+        {[
+          { label: "YouTube", href: "https://www.youtube.com/@itswallyco" },
+          { label: "Instagram", href: "https://www.instagram.com/itswallyco/" },
+          { label: "TikTok", href: "https://www.tiktok.com/@itswallyco" },
+        ].map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-nav-link text-[14px] font-medium text-muted-foreground/80 hover:text-foreground transition-colors py-0.5"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const links = document.querySelectorAll(".mobile-nav-link");
+
+  if (toggle && menu) {
+    const toggleMenu = () => {
+      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", (!isExpanded).toString());
+      toggle.textContent = isExpanded ? "Menu" : "Close";
+
+      if (isExpanded) {
+        // Collapse
+        menu.classList.add("scale-y-95", "opacity-0");
+        setTimeout(() => {
+          menu.classList.add("hidden");
+        }, 150);
+      } else {
+        // Expand
+        menu.classList.remove("hidden");
+        // Trigger reflow to run animation
+        void menu.offsetHeight;
+        menu.classList.remove("scale-y-95", "opacity-0");
+      }
+    };
+
+    toggle.addEventListener("click", toggleMenu);
+
+    // Close menu when a link is clicked
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "Menu";
+        menu.classList.add("scale-y-95", "opacity-0");
+        setTimeout(() => {
+          menu.classList.add("hidden");
+        }, 150);
+      });
+    });
+  }
+</script>
+
+

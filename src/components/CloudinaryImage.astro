@@ -1,0 +1,98 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  aspectRatio?: string; // e.g. "16/9", "4/3", "21/9"
+  sizes?: string;
+  loading?: "lazy" | "eager";
+}
+
+const {
+  src,
+  alt,
+  class: className = "",
+  aspectRatio,
+  sizes = "(max-width: 768px) 100vw, 1100px",
+  loading = "lazy",
+} = Astro.props;
+
+// Determine image type and build responsive src/srcset
+let optimizedSrc = src;
+let srcSet = "";
+
+const isUnsplash = src.startsWith("https://images.unsplash.com");
+const isCloudinary = src.startsWith("https://res.cloudinary.com");
+
+if (isUnsplash) {
+  // Clean up existing width/height parameters to let us control them
+  const baseUrl = src.split("?")[0];
+  const urlParams = new URLSearchParams(src.split("?")[1] || "");
+  urlParams.delete("w");
+  urlParams.delete("h");
+  if (!urlParams.has("auto")) urlParams.set("auto", "format");
+  if (!urlParams.has("fit")) urlParams.set("fit", "crop");
+
+  const baseParams = urlParams.toString();
+  
+  // Set default source to 1000px wide
+  optimizedSrc = `${baseUrl}?${baseParams}&w=1000`;
+  
+  // Generate responsive set
+  srcSet = [
+    `${baseUrl}?${baseParams}&w=400 400w`,
+    `${baseUrl}?${baseParams}&w=800 800w`,
+    `${baseUrl}?${baseParams}&w=1200 1200w`,
+    `${baseUrl}?${baseParams}&w=1600 1600w`
+  ].join(", ");
+
+} else if (isCloudinary) {
+  // Cloudinary URL format: https://res.cloudinary.com/cloud_name/image/upload/v12345/public_id.jpg
+  // Or with transformations: https://res.cloudinary.com/cloud_name/image/upload/w_400,c_fill/v12345/public_id.jpg
+  const parts = src.split("/upload/");
+  if (parts.length === 2) {
+    const prefix = parts[0];
+    const rest = parts[1];
+    
+    // Remove any existing transformations (anything before v[number] or starting with letters)
+    // To keep it simple, if there is a version token (e.g. v123456), we split by that
+    const versionMatch = rest.match(/v\d+/);
+    let pathAndPublicId = rest;
+    if (versionMatch && versionMatch.index !== undefined) {
+      pathAndPublicId = rest.substring(versionMatch.index);
+    }
+    
+    optimizedSrc = `${prefix}/upload/q_auto,f_auto,w_1000/${pathAndPublicId}`;
+    
+    srcSet = [
+      `${prefix}/upload/q_auto,f_auto,w_400/${pathAndPublicId} 400w`,
+      `${prefix}/upload/q_auto,f_auto,w_800/${pathAndPublicId} 800w`,
+      `${prefix}/upload/q_auto,f_auto,w_1200/${pathAndPublicId} 1200w`,
+      `${prefix}/upload/q_auto,f_auto,w_1600/${pathAndPublicId} 1600w`
+    ].join(", ");
+  }
+}
+
+// Map standard aspect ratio strings to tailwind utilities or inline style
+const aspectClass = aspectRatio ? {
+  "16/9": "aspect-video",
+  "4/3": "aspect-[4/3]",
+  "21/9": "aspect-[21/9]",
+  "1/1": "aspect-square",
+}[aspectRatio] || "" : "";
+
+const hasCustomAspect = aspectRatio && !aspectClass;
+const customAspectStyle = hasCustomAspect ? `aspect-ratio: ${aspectRatio};` : "";
+---
+
+<div class={`w-full overflow-hidden bg-accent/40 ${className}`}>
+  <img
+    src={optimizedSrc}
+    srcset={srcSet || undefined}
+    sizes={srcSet ? sizes : undefined}
+    alt={alt}
+    loading={loading}
+    class={`w-full h-full object-cover transition-transform duration-700 ease-out ${aspectClass}`}
+    style={customAspectStyle || undefined}
+  />
+</div>

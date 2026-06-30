@@ -1,0 +1,137 @@
+---
+import { getCollection, getEntries, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import CloudinaryImage from "../../components/CloudinaryImage.astro";
+
+export async function getStaticPaths() {
+  const writingEntries = await getCollection("writing");
+  return writingEntries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, publishDate, description, featuredImage } = entry.data;
+const { Content } = await render(entry);
+
+// Resolve references
+const relatedProjects = entry.data.relatedProjects && entry.data.relatedProjects.length > 0 
+  ? await getEntries(entry.data.relatedProjects) 
+  : [];
+const relatedPhotographs = entry.data.relatedPhotographs && entry.data.relatedPhotographs.length > 0 
+  ? await getEntries(entry.data.relatedPhotographs) 
+  : [];
+const relatedVideos = entry.data.relatedVideos && entry.data.relatedVideos.length > 0 
+  ? await getEntries(entry.data.relatedVideos) 
+  : [];
+
+const formattedDate = new Date(publishDate).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
+---
+
+<Layout title={title} description={description}>
+  <article class="reveal pt-24 pb-20 max-w-[1100px] mx-auto px-6 sm:px-10">
+    <!-- Back Navigation -->
+    <div class="mb-10">
+      <a href="/" class="text-[13px] sm:text-[14px] tracking-wide font-sans font-medium text-muted-foreground hover:text-foreground transition-colors duration-200">
+        ← back to publication
+      </a>
+    </div>
+
+    <!-- Header Section -->
+    <header class="max-w-[580px] mb-12">
+      <div class="text-[11px] text-muted-foreground font-medium mb-4 uppercase tracking-wider font-mono">
+        Published on {formattedDate}
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-sans font-semibold tracking-tight leading-[1.08] text-foreground mb-6">
+        {title}
+      </h1>
+      <p class="text-[19px] sm:text-[21px] lg:text-[22px] leading-[1.7] text-muted-foreground font-sans font-normal">
+        {description}
+      </p>
+    </header>
+
+    <!-- Cover Image -->
+    {featuredImage && (
+      <div class="mb-16">
+        <CloudinaryImage
+          src={featuredImage}
+          alt={title}
+          aspectRatio="21/9"
+          class="rounded-sm"
+          loading="eager"
+        />
+      </div>
+    )}
+
+    <!-- Editorial Content -->
+    <div class="prose-editorial max-w-[580px] mx-auto font-sans text-[18px] sm:text-[20px] lg:text-[21px] leading-[1.8] text-foreground">
+      <Content />
+    </div>
+
+    <!-- Bidirectional Related Content Block -->
+    {(relatedProjects.length > 0 || relatedPhotographs.length > 0 || relatedVideos.length > 0) && (
+      <section class="mt-20 pt-12 border-t border-border/60 max-w-[720px] mx-auto">
+        <h3 class="text-[11px] tracking-[0.2em] uppercase font-bold text-muted-foreground mb-8 font-sans">
+          Related Content
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Related Projects & Videos -->
+          {(relatedProjects.length > 0 || relatedVideos.length > 0) && (
+            <div class="flex flex-col gap-6">
+              {relatedProjects.map((project: any) => (
+                <div class="p-5 bg-card/45 border border-border/40 rounded-sm">
+                  <span class="text-[9px] tracking-wider uppercase font-bold text-muted-foreground font-mono block mb-1">Project</span>
+                  <h4 class="text-lg font-sans font-semibold mt-1 mb-2">
+                    <a href={project.data.href || `/projects/${project.id}`} class="hover:text-muted-foreground transition-colors">
+                      {project.data.title}
+                    </a>
+                  </h4>
+                  <p class="text-xs text-muted-foreground line-clamp-2 font-normal">{project.data.description}</p>
+                </div>
+              ))}
+
+              {relatedVideos.map((video: any) => (
+                <div class="p-5 bg-card/45 border border-border/40 rounded-sm">
+                  <span class="text-[9px] tracking-wider uppercase font-bold text-muted-foreground font-mono block mb-1">Video</span>
+                  <h4 class="text-lg font-sans font-semibold mt-1 mb-2">
+                    <a href={video.data.videoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-muted-foreground transition-colors flex items-center gap-1.5">
+                      {video.data.title} ↗
+                    </a>
+                  </h4>
+                  <p class="text-xs text-muted-foreground line-clamp-2 font-normal">{video.data.description}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <!-- Related Photographs -->
+          {relatedPhotographs.length > 0 && (
+            <div class="flex flex-col gap-4 font-sans">
+              <span class="text-[9px] tracking-wider uppercase font-bold text-muted-foreground block font-mono">Related Photographs</span>
+              <div class="grid grid-cols-2 gap-3">
+                {relatedPhotographs.map((photo: any) => (
+                  <a href={`/photography/${photo.id}`} class="group block overflow-hidden rounded-sm relative aspect-[4/3] bg-accent/20">
+                    <img 
+                      src={photo.data.imageUrl} 
+                      alt={photo.data.title}
+                      class="w-full h-full object-cover group-hover:brightness-[0.97] transition-all duration-500" 
+                    />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2">
+                      <span class="text-[10px] text-white font-medium line-clamp-1">{photo.data.title}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+  </article>
+</Layout>
